@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amen Thompson: Chaos Department</title>
+  <meta name="description" content="A funny, mobile-first one-page fan site for Amen Thompson.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-a: #fff4d8;
+      --bg-b: #d8f4ff;
+      --ink: #152035;
+      --card: #ffffff;
+      --line: #18243b;
+      --mint: #4cf5d7;
+      --orange: #ff7a32;
+      --yellow: #ffd94a;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 14px 14px 48px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 122, 50, 0.34), transparent 30%),
+        radial-gradient(circle at 86% 16%, rgba(76, 245, 215, 0.5), transparent 32%),
+        linear-gradient(150deg, var(--bg-a), var(--bg-b));
+      overflow-x: hidden;
+    }
+
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    .hero {
+      border: 3px solid var(--line);
+      border-radius: 28px;
+      background: var(--card);
+      padding: 16px;
+      box-shadow: 0 8px 0 var(--line);
+      animation: intro .7s ease;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: var(--yellow);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: "Luckiest Guy", cursive;
+      font-size: clamp(2.1rem, 13vw, 4.9rem);
+      line-height: .92;
+      color: var(--orange);
+      letter-spacing: .03em;
+      text-shadow: 2px 2px 0 var(--line);
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      font-size: 1rem;
+      line-height: 1.5;
+      max-width: 58ch;
+    }
+
+    .chips {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 2px dashed var(--line);
+      background: #ebfffa;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .grid {
+      margin-top: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      border: 3px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: 0 8px 0 var(--line);
+      padding: 14px;
+    }
+
+    .card h2 {
+      font-family: "Luckiest Guy", cursive;
+      letter-spacing: .04em;
+      color: var(--line);
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .card p, .card li {
+      font-size: .97rem;
+      line-height: 1.45;
+    }
+
+    .meter {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meter div {
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #f7fbff;
+      padding: 10px;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .meter strong {
+      display: block;
+      font-family: "Luckiest Guy", cursive;
+      color: var(--orange);
+      font-size: 1.22rem;
+      letter-spacing: .03em;
+    }
+
+    ul { padding-left: 18px; display: grid; gap: 6px; }
+
+    .btn {
+      margin-top: 10px;
+      width: 100%;
+      border: 3px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(120deg, var(--yellow), #fff7cf);
+      color: var(--line);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .92rem;
+      padding: 12px;
+      box-shadow: 0 6px 0 var(--line);
+      cursor: pointer;
+    }
+
+    .btn:active { transform: translateY(2px); box-shadow: 0 4px 0 var(--line); }
+
+    .headline {
+      margin-top: 10px;
+      border-left: 5px solid var(--mint);
+      border-radius: 10px;
+      background: #f0fffb;
+      min-height: 58px;
+      padding: 12px;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: .76rem;
+      text-align: center;
+      opacity: .8;
+    }
+
+    @media (min-width: 720px) {
+      body { padding: 28px 20px 58px; }
+      .hero { padding: 24px; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .grid .card:last-child { grid-column: span 2; }
+      .card p, .card li { font-size: 1rem; }
+    }
+
+    @keyframes intro {
+      from { opacity: 0; transform: translateY(16px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Amen Thompson One Pager</span>
+      <h1>AMEN THOMPSON<br>CHAOS DEPARTMENT</h1>
+      <p class="sub">If defensive instincts, turbo speed, and random acts of dunking formed an agency, Amen would be the director, assistant director, and emergency response team.</p>
+      <div class="chips" aria-label="fun tags">
+        <span class="chip">🚨 Transition Alarm</span>
+        <span class="chip">🧲 Steal Collector</span>
+        <span class="chip">🛡️ Human Fast-Forward</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>What Watching Feels Like</h2>
+        <p>You blink. He has the ball. You blink again. He is already at the rim. Third blink: announcer is yelling and your snack is on the floor.</p>
+        <div class="meter">
+          <div><strong>99</strong>Defensive Mischief</div>
+          <div><strong>24/7</strong>Motor Noise</div>
+          <div><strong>+800</strong>Crowd Decibels</div>
+          <div><strong>∞</strong>Transition Threat</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Amen Starter Pack</h2>
+        <ul>
+          <li>One steal from a passing lane that looked closed.</li>
+          <li>Two "where did he come from" blocks in rotation.</li>
+          <li>Three defenders filing a speed-related complaint.</li>
+          <li>Immediate pressure after every made basket.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Generate Fake Breaking News</h2>
+        <p>Tap once for a very serious basketball headline.</p>
+        <button id="newsBtn" class="btn" type="button">Publish Headline</button>
+        <p id="newsOut" class="headline" role="status" aria-live="polite">Report: local defenders request hazard pay before guarding Amen in transition.</p>
+      </article>
+    </section>
+
+    <footer>Fan-made for laughs. Not affiliated with Amen Thompson or the NBA.</footer>
+  </main>
+
+  <script>
+    const headlines = [
+      "League office confirms Amen can appear in two passing lanes at once.",
+      "Opposing guards demand replay review of Amen's first step for teleportation.",
+      "Arena installs speed bumps near paint due to repeated Amen fastbreaks.",
+      "Defenders say they heard a whoosh, then saw the scoreboard move.",
+      "Stat crew adds new category: \"caused by Amen being everywhere\".",
+      "Medical update: ankles day-to-day after abrupt Amen direction change."
+    ];
+
+    const btn = document.getElementById("newsBtn");
+    const out = document.getElementById("newsOut");
+
+    btn.addEventListener("click", () => {
+      out.textContent = headlines[Math.floor(Math.random() * headlines.length)];
+    });
+  </script>
+</body>
+</html>
